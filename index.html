@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Space Voyage Festival</title>
+  <style>
+    :root{
+      --bg-deep:#041122;
+      --nebula-a:#6fd6ff;
+      --nebula-b:#9d8cff;
+      --nebula-c:#ffd6a5;
+      --soft:#f6fbff;
+      --card:#082033;
+      --accent:#7ad3ff;
+      --radius:16px;
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--soft);
+    }
+
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(122,211,255,0.06), transparent 10%),
+                  radial-gradient(900px 400px at 85% 80%, rgba(157,140,255,0.05), transparent 12%),
+                  linear-gradient(180deg,var(--bg-deep) 0%, #072034 70%);
+      display:flex;align-items:center;justify-content:center;padding:2rem;overflow:hidden;
+    }
+
+    .stage{width:100%;max-width:1100px;padding:2rem;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 20px 60px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+
+    header{display:flex;gap:1rem;align-items:center}
+    .badge{width:76px;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--nebula-a),var(--nebula-b));display:flex;align-items:center;justify-content:center;font-weight:800;color:#03202b;font-size:18px}
+    h1{margin:0;font-size:1.6rem;color:var(--soft)}
+    p.lead{margin:0;color:rgba(230,250,255,0.9)}
+
+    .layout{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;margin-top:1.1rem}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:1.25rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .btn{background:linear-gradient(90deg,var(--nebula-a),var(--nebula-c));padding:.6rem 1rem;border-radius:12px;color:#03202b;font-weight:700;text-decoration:none}
+    .pill{background:rgba(255,255,255,0.03);padding:.35rem .7rem;border-radius:999px;color:rgba(230,250,255,0.95);font-weight:700}
+
+    /* starfield */
+    .star{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--soft);opacity:.85;animation:twinkle 3s infinite}
+    @keyframes twinkle{0%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}100%{opacity:.25;transform:scale(.8)}}
+
+    /* orbit motion */
+    @keyframes orbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    .orbit-wrap{position:absolute;left:6%;top:8%;}
+    .orbit{width:200px;height:200px;border-radius:50%;border:1px dashed rgba(255,255,255,0.03);transform-origin:center;animation:orbit 20s linear infinite}
+
+    /* astronaut bob */
+    @keyframes floaty{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+    .astronaut{width:80px;height:100px;animation:floaty 6s ease-in-out infinite}
+
+    /* comet */
+    .comet{position:absolute;width:140px;height:4px;background:linear-gradient(90deg,var(--soft),transparent);top:20%;left:-150px;transform:rotate(-12deg);animation:shoot 6s linear infinite}
+    @keyframes shoot{0%{transform:translateX(0) rotate(-12deg);opacity:1}70%{transform:translateX(120vw) rotate(-12deg);opacity:.6}100%{opacity:0}}
+
+    /* planets */
+    .planet{animation:floaty 8s ease-in-out infinite}
+
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.orbit-wrap{display:none}}
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-labelledby="title">
+
+    <!-- gentle comet -->
+    <div class="comet" aria-hidden="true" style="filter:blur(2px);"></div>
+
+    <!-- stars -->
+    <div class="star" style="left:10%;top:6%;animation-delay:0s"></div>
+    <div class="star" style="left:30%;top:14%;animation-delay:.6s"></div>
+    <div class="star" style="left:82%;top:10%;animation-delay:1.2s"></div>
+    <div class="star" style="left:60%;top:36%;animation-delay:.9s"></div>
+
+    <!-- orbiting planet group -->
+    <div class="orbit-wrap" aria-hidden="true">
+      <svg class="orbit" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="planetG" x1="0" x2="1"><stop offset="0" stop-color="#ffd6a5"/><stop offset="1" stop-color="#ff9e9e"/></linearGradient>
+        </defs>
+        <g transform="translate(100,100)">
+          <circle cx="0" cy="0" r="40" fill="url(#planetG)" />
+          <g transform="translate(70,0)">
+            <circle cx="0" cy="0" r="8" fill="#dffcff"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <header>
+      <div class="badge" aria-hidden="true">SV</div>
+      <div>
+        <h1 id="title">Space Voyage Festival</h1>
+        <p class="lead">A friendly, family-focused space adventure — rocket crafts, astronaut meet-and-greets, planet painting, and stargazing for curious little explorers.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="card" aria-labelledby="head-1">
+        <h2 id="head-1" style="margin-top:0;color:var(--soft)">Mission Highlights</h2>
+        <p style="color:rgba(230,250,255,0.9)">Build mini rockets, meet the playful astronaut mascot, join gentle telescope sessions, and create glowing galaxy jars. Activities are sensory-friendly and kid-safe.</p>
+
+        <div style="margin-top:1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+          <a class="btn" href="#">Reserve a Launch</a>
+          <div class="pill">Family Friendly</div>
+        </div>
+
+        <section style="margin-top:1rem">
+          <h3 style="margin:0 0 .4rem 0">Crew Activities</h3>
+          <ul style="margin:0;padding-left:1.15rem;color:rgba(230,250,255,0.9)">
+            <li>Mini rocket building</li>
+            <li>Glow-in-the-dark planet painting</li>
+            <li>Storytime: Tales from Space</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="card">
+        <h4 style="margin-top:0;color:var(--soft)">Quick Info</h4>
+        <p style="color:rgba(230,250,255,0.9);margin:.4rem 0">Date: <strong>Spring Family Weekend</strong></p>
+        <p style="color:rgba(230,250,255,0.9);margin:.4rem 0">Time: <strong>10:00am — 2:00pm</strong></p>
+        <p style="color:rgba(230,250,255,0.9);margin:.4rem 0">Location: <strong>Skyview Park</strong></p>
+        <div style="margin-top:1rem"><a class="btn" href="#">Get Tickets</a></div>
+      </aside>
+    </div>
+
+    <!-- friendly astronaut SVG -->
+    <svg class="astronaut" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:8%;top:18%;" aria-hidden="true">
+      <defs>
+        <linearGradient id="suit" x1="0" x2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset="1" stop-color="#6fd6ff"/></linearGradient>
+      </defs>
+      <g>
+        <ellipse cx="40" cy="88" rx="24" ry="6" fill="#041722" opacity="0.12"/>
+        <rect x="22" y="30" width="36" height="44" rx="8" fill="url(#suit)" stroke="#031722" stroke-width="1"/>
+        <circle cx="40" cy="18" r="14" fill="#fff" stroke="#cfe9ff" stroke-width="1.2" />
+        <circle cx="36" cy="16" r="4" fill="#03202b" opacity="0.9"/>
+        <circle cx="44" cy="16" r="4" fill="#03202b" opacity="0.9"/>
+        <path d="M32 44c4 5 16 5 20 0" stroke="#03202b" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
+
+    <!-- small planet SVG -->
+    <svg class="planet" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:6%;bottom:8%;width:64px;height:64px;" aria-hidden="true">
+      <defs>
+        <linearGradient id="p3" x1="0" x2="1"><stop offset="0" stop-color="#ffd6a5"/><stop offset="1" stop-color="#ff9e9e"/></linearGradient>
+      </defs>
+      <g>
+        <circle cx="32" cy="32" r="22" fill="url(#p3)" />
+        <path d="M6 36c14-12 42-12 54 0" stroke="#fff" stroke-opacity="0.08" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+
+    <footer style="margin-top:1rem;color:rgba(200,230,255,0.6)">Designed with soft nebula gradients, friendly astronauts, and gentle motion — playful and welcoming for kids.</footer>
+  </div>
+</body>
+</html>
